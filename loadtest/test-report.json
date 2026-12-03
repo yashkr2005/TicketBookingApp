@@ -1,0 +1,48 @@
+{
+  "baseUrl": "http://localhost:8080",
+  "timestamp": "2026-10-25T16:28:13.512Z",
+  "passed": 8,
+  "failed": 0,
+  "results": [
+    {
+      "id": "TC-100",
+      "pass": true,
+      "details": "status=401"
+    },
+    {
+      "id": "TC-101",
+      "pass": true,
+      "details": "status=403"
+    },
+    {
+      "id": "TC-107",
+      "pass": true,
+      "details": "status=403"
+    },
+    {
+      "id": "TC-108",
+      "pass": true,
+      "details": "status=400"
+    },
+    {
+      "id": "TC-400",
+      "pass": true,
+      "details": "25x /api/trains/999999"
+    },
+    {
+      "id": "TC-700",
+      "pass": true,
+      "details": "30 concurrent single-user requests"
+    },
+    {
+      "id": "TC-200",
+      "pass": true,
+      "details": "exit=0"
+    },
+    {
+      "id": "TC-300",
+      "pass": true,
+      "details": "exit=0"
+    }
+  ]
+}

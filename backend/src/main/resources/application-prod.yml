@@ -1,0 +1,67 @@
+server:
+  port: ${PORT:8080}
+  shutdown: graceful
+
+spring:
+  lifecycle:
+    timeout-per-shutdown-phase: 30s
+  datasource:
+    primary:
+      jdbc-url: ${DB_URL}
+      username: ${DB_USERNAME}
+      password: ${DB_PASSWORD}
+      hikari:
+        pool-name: TatkalHikariPool
+        maximum-pool-size: ${HIKARI_MAX_POOL_SIZE:40}
+        minimum-idle: 20
+        connection-timeout: 10000
+        idle-timeout: 300000
+        max-lifetime: 900000
+    replica:
+      jdbc-url: ${DB_REPLICA_URL:${DB_URL}}
+      username: ${DB_USERNAME}
+      password: ${DB_PASSWORD}
+      hikari:
+        pool-name: TatkalHikariPool-Replica
+        maximum-pool-size: ${HIKARI_REPLICA_MAX_POOL_SIZE:80}
+        minimum-idle: 20
+        connection-timeout: 10000
+        idle-timeout: 300000
+        max-lifetime: 900000
+
+  data:
+    redis:
+      # Amazon ElastiCache (private VPC)
+      host: ${REDIS_HOST}
+      port: ${REDIS_PORT:6379}
+      timeout: 2000
+  kafka:
+    # Amazon MSK (private VPC)
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS}
+    listener:
+      concurrency: 30
+      immediate-stop: false
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      acks: all
+      properties:
+        enable.idempotence: true
+        delivery.timeout.ms: 120000
+    consumer:
+      group-id: tatkal-booking-worker
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+  flyway:
+    enabled: false
+
+app:
+  rate-limit:
+    requests-per-second: ${RATE_LIMIT_PER_SECOND:5}
+  jwt:
+    secret: ${JWT_SECRET}
+    expiration-ms: ${JWT_EXPIRATION_MS:86400000}
+  cookie:
+    secure: ${APP_COOKIE_SECURE:true}

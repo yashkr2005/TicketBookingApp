@@ -1,0 +1,131 @@
+/* Tatkal Booking - global styles */
+:root {
+  --primary: #1a56db;
+  --primary-dark: #1e429f;
+  --tatkal: #c81e1e;
+  --bg: #f9fafb;
+  --card: #ffffff;
+  --border: #e5e7eb;
+  --text: #111827;
+  --muted: #6b7280;
+  --success: #057a55;
+  --warning: #b45309;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+/* Navbar */
+.navbar {
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.navbar .brand {
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--primary);
+  text-decoration: none;
+}
+.navbar .links { display: flex; gap: 16px; align-items: center; }
+.navbar a { color: var(--text); text-decoration: none; }
+.navbar a:hover { color: var(--primary); }
+
+/* Cards & forms */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 16px;
+}
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+}
+label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 4px; }
+input, select {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 0.95rem;
+}
+
+/* Buttons */
+.btn {
+  padding: 9px 18px;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  background: var(--primary);
+  color: #fff;
+}
+.btn:hover { background: var(--primary-dark); }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.btn-tatkal { background: var(--tatkal); }
+.btn-tatkal:hover { background: #9b1c1c; }
+.btn-ghost { background: transparent; color: var(--text); border: 1px solid var(--border); }
+
+/* Tables */
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); font-size: 0.92rem; }
+th { color: var(--muted); font-weight: 600; }
+
+/* Badges */
+.badge { padding: 3px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 600; }
+.badge-CONFIRMED { background: #def7ec; color: var(--success); }
+.badge-PENDING { background: #fdf6b2; color: var(--warning); }
+.badge-FAILED { background: #fde8e8; color: var(--tatkal); }
+.badge-CANCELLED { background: #e5e7eb; color: var(--muted); }
+.badge-TATKAL { background: #fde8e8; color: var(--tatkal); }
+.badge-GENERAL { background: #def7ec; color: var(--success); }
+
+.muted { color: var(--muted); font-size: 0.85rem; }
+.error { color: var(--tatkal); margin: 8px 0; }
+.success-banner {
+  background: #def7ec;
+  border: 1px solid #84e0bc;
+  color: var(--success);
+  border-radius: 8px;
+  padding: 14px;
+  margin: 12px 0;
+}
+.countdown {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  color: var(--tatkal);
+}
+
+/* Modal */
+.modal-backdrop {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.45);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 50;
+}
+.modal {
+  background: var(--card);
+  border-radius: 10px;
+  padding: 24px;
+  width: min(440px, 92vw);
+}
+.modal h3 { margin-top: 0; }
+.modal .actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }

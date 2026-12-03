@@ -1,0 +1,99 @@
+spring:
+  application:
+    name: tatkal-booking-backend
+  profiles:
+    active: dev
+
+  # ARCHITECTURE DECISION 1: Java 21 Virtual Threads
+  threads:
+    virtual:
+      enabled: true
+
+  # Graceful shutdown (Day 35): stop accepting new work, finish in-flight.
+  lifecycle:
+    timeout-per-shutdown-phase: 30s
+
+  # Base datasource (overridden by dev/prod profiles); Hikari tuned per Day-34.
+  datasource:
+    primary:
+      jdbc-url: ${DB_URL:jdbc:postgresql://localhost:5432/tatkal}
+      username: ${DB_USERNAME:tatkal}
+      password: ${DB_PASSWORD:tatkal}
+      driver-class-name: org.postgresql.Driver
+      hikari:
+        maximum-pool-size: 20
+        connection-timeout: 3000
+        minimum-idle: 5
+        pool-name: TatkalHikariPool
+    replica:
+      jdbc-url: ${DB_REPLICA_URL:jdbc:postgresql://localhost:5432/tatkal}
+      username: ${DB_USERNAME:tatkal}
+      password: ${DB_REPLICA_PASSWORD:tatkal}
+      driver-class-name: org.postgresql.Driver
+      hikari:
+        maximum-pool-size: 20
+        connection-timeout: 3000
+        minimum-idle: 5
+        pool-name: TatkalHikariPool-Replica
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    show-sql: false
+    properties:
+      hibernate.jdbc.time_zone: UTC
+  flyway:
+    enabled: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+  metrics:
+    tags:
+      application: tatkal-booking-service
+    web:
+      server:
+        request:
+          autotime:
+            enabled: true
+            percentiles: 0.95, 0.99
+  endpoint:
+    health:
+      show-details: always
+      probes:
+        enabled: true
+
+server:
+  port: 8080
+  shutdown: graceful
+
+app:
+  rate-limit:
+    requests-per-second: 5
+  worker:
+    enabled: ${APP_WORKER_ENABLED:true}
+  inventory:
+    default-seats:
+      general: 200
+      tatkal: 50
+    default-fare:
+      SL: "550.00"
+      THREE_A: "1450.00"
+      TWO_A: "2100.00"
+      ONE_A: "3500.00"
+    tatkal-surge-multiplier: "1.3"
+  cache:
+    train-ttl-minutes: 10
+  kafka:
+    topics:
+      booking-requests: tatkal-bookings
+      booking-events: booking-events
+  jwt:
+    secret: ${JWT_SECRET:dev-jwt-secret-change-me-in-production}
+    expiration-ms: 86400000
+  cookie:
+    secure: false
+  webhook:
+    secret: ${WEBHOOK_SECRET:dev-webhook-secret-change-me-in-production}

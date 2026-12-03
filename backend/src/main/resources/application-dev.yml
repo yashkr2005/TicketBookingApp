@@ -1,0 +1,53 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    primary:
+      jdbc-url: ${DB_URL:jdbc:postgresql://localhost:5432/tatkal}
+      username: ${DB_USERNAME:tatkal}
+      password: ${DB_PASSWORD:tatkal}
+      hikari:
+        # Strictly limited pool...
+        pool-name: TatkalHikariPool
+        maximum-pool-size: 10
+        minimum-idle: 2
+        connection-timeout: 2000
+        max-lifetime: 300000
+        leak-detection-threshold: 10000
+    replica:
+      jdbc-url: ${DB_REPLICA_URL:jdbc:postgresql://localhost:5432/tatkal}
+      username: ${DB_USERNAME:tatkal}
+      password: ${DB_REPLICA_PASSWORD:tatkal}
+      hikari:
+        pool-name: TatkalHikariPool-Replica
+        maximum-pool-size: 10
+        minimum-idle: 2
+        connection-timeout: 2000
+        max-lifetime: 300000
+        leak-detection-threshold: 10000
+
+  data:
+    redis:
+      host: localhost
+      port: 6379
+  kafka:
+    # Local docker-compose exposes the HOST listener on 9094 (in-network is 9092).
+    bootstrap-servers: localhost:9094
+    listener:
+      immediate-stop: false
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      acks: all
+      properties:
+        enable.idempotence: true
+        delivery.timeout.ms: 120000
+    consumer:
+      group-id: tatkal-booking-worker
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+      properties:
+        max.poll.records: 50
